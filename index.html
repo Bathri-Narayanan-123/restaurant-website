@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Royal Restaurant</title>
+<link rel="icon" href="favicon.png" type="image/png">
+<script>
+if(localStorage.getItem("login") !== "true"){
+    window.location.href = "login.html";
+}
+</script>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#fafafa;
+}
+
+/* NAVBAR */
+
+.navbar{
+background:#111;
+padding:15px;
+display:flex;
+justify-content:center;
+gap:40px;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+font-size:18px;
+font-weight:bold;
+}
+
+.navbar a:hover{
+color:orange;
+}
+
+/* HERO */
+
+.hero{
+height:500px;
+background:url("https://images.unsplash.com/photo-1504674900247-0877df9cc836") center/cover;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+}
+
+.hero h1{
+font-size:60px;
+}
+
+.hero p{
+font-size:22px;
+}
+
+/* FOOD SECTION */
+
+.section{
+padding:60px;
+text-align:center;
+}
+
+.cards{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+
+.card{
+width:250px;
+background:white;
+border-radius:10px;
+box-shadow:0px 5px 15px rgba(0,0,0,0.2);
+padding:20px;
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+}
+
+.card button{
+margin-top:10px;
+padding:8px 20px;
+border:none;
+background:#ff5722;
+color:white;
+cursor:pointer;
+}
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:15px;
+}
+
+</style>
+
+<script>
+
+function orderFood(food){
+alert(food+" added to order!")
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="navbar">
+<a href="index.html">Home</a>
+<a href="menu.html">Menu</a>
+<a href="reserve.html">Reserve</a>
+<a href="contact.html">Contact</a>
+<a href="admin.html">Admin</a>
+</div>
+
+<div class="hero">
+<h1>Royal Restaurant</h1>
+<p>Welcome to the Best Dining Experience</p>
+</div>
+
+<div class="section">
+
+<h2>Popular Dishes</h2>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092">
+<h3>Pizza</h3>
+<p>$12</p>
+<button onclick="orderFood('Pizza')">Order</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349">
+<h3>Burger</h3>
+<p>$10</p>
+<button onclick="orderFood('Burger')">Order</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c">
+<h3>Salad</h3>
+<p>$8</p>
+<button onclick="orderFood('Salad')">Order</button>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Royal Restaurant</p>
+</footer>
+
+</body>
+</html>

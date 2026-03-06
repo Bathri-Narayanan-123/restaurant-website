@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Table Reservation</title>
+<link rel="icon" href="favicon.png" type="image/png">
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f5f5f5;
+}
+
+/* NAVBAR */
+
+.navbar{
+background:#111;
+padding:15px;
+display:flex;
+justify-content:center;
+gap:40px;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+.navbar a:hover{
+color:orange;
+}
+
+/* PAGE */
+
+.container{
+text-align:center;
+padding:40px;
+}
+
+.tables{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:30px;
+margin-top:30px;
+}
+
+.table-card{
+width:200px;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 10px rgba(0,0,0,0.2);
+}
+
+button{
+padding:8px 15px;
+border:none;
+background:green;
+color:white;
+cursor:pointer;
+border-radius:5px;
+}
+
+button.reserved{
+background:red;
+cursor:not-allowed;
+}
+
+/* FORM POPUP */
+
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+justify-content:center;
+align-items:center;
+}
+
+.popup-content{
+background:white;
+padding:30px;
+border-radius:10px;
+width:300px;
+text-align:center;
+}
+
+input{
+width:90%;
+padding:8px;
+margin:10px 0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+<a href="index.html">Home</a>
+<a href="menu.html">Menu</a>
+<a href="reservation.html">Reserve</a>
+<a href="contact.html">Contact</a>
+<a href="admin.html">Admin</a>
+</div>
+
+<div class="container">
+
+<h2>Reserve Your Table</h2>
+
+<div class="tables">
+
+<div class="table-card">
+<h3>Table 1</h3>
+<p id="info1">Available</p>
+<button onclick="openForm(1,this)">Reserve</button>
+</div>
+
+<div class="table-card">
+<h3>Table 2</h3>
+<p id="info2">Available</p>
+<button onclick="openForm(2,this)">Reserve</button>
+</div>
+
+<div class="table-card">
+<h3>Table 3</h3>
+<p id="info3">Available</p>
+<button onclick="openForm(3,this)">Reserve</button>
+</div>
+
+<div class="table-card">
+<h3>Table 4</h3>
+<p id="info4">Available</p>
+<button onclick="openForm(4,this)">Reserve</button>
+</div>
+
+</div>
+
+</div>
+
+<!-- POPUP FORM -->
+
+<div class="popup" id="popup">
+
+<div class="popup-content">
+
+<h3>Reserve Table</h3>
+
+<input id="name" placeholder="Your Name">
+
+<input id="date" type="date">
+
+<input id="members" placeholder="Members">
+
+<br><br>
+
+<button onclick="confirmReserve()">Confirm</button>
+
+</div>
+
+</div>
+
+<script>
+
+let selectedTable
+let selectedButton
+
+function openForm(table,btn){
+
+selectedTable=table
+selectedButton=btn
+
+document.getElementById("popup").style.display="flex"
+
+}
+
+function confirmReserve(){
+
+let name=document.getElementById("name").value
+let date=document.getElementById("date").value
+let members=document.getElementById("members").value
+
+if(name=="" || date=="" || members==""){
+alert("Please fill all fields")
+return
+}
+
+document.getElementById("info"+selectedTable).innerHTML=
+"Reserved by "+name+"<br>"+date+"<br>"+members+" members"
+
+selectedButton.innerText="Reserved"
+selectedButton.classList.add("reserved")
+
+document.getElementById("popup").style.display="none"
+
+alert("Table Reserved Successfully")
+
+}
+
+</script>
+
+</body>
+</html>

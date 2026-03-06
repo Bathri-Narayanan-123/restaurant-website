@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Restaurant Login</title>
+<link rel="icon" href="favicon.png" type="image/png">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4") no-repeat center/cover;
+}
+
+/* LOGIN CARD */
+
+.login-box{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+padding:40px;
+border-radius:15px;
+width:350px;
+text-align:center;
+color:white;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+.login-box h1{
+margin-bottom:10px;
+font-size:32px;
+}
+
+.login-box p{
+margin-bottom:25px;
+font-size:14px;
+color:#ddd;
+}
+
+/* INPUTS */
+
+.input-box{
+margin:15px 0;
+}
+
+.input-box input{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+outline:none;
+font-size:15px;
+}
+
+/* BUTTON */
+
+button{
+width:100%;
+padding:12px;
+margin-top:20px;
+border:none;
+background:linear-gradient(45deg,#ff512f,#dd2476);
+color:white;
+font-size:16px;
+cursor:pointer;
+border-radius:8px;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* FOOTER */
+
+.footer{
+margin-top:15px;
+font-size:12px;
+color:#ccc;
+}
+
+</style>
+
+<script>
+
+function login(){
+
+let user=document.getElementById("user").value
+let pass=document.getElementById("pass").value
+
+if(user=="admin" && pass=="1234"){
+
+localStorage.setItem("login","true")
+
+window.location.href="index.html"
+
+}
+else{
+
+alert("Invalid Login Credentials")
+
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h1>Royal Restaurant</h1>
+
+<p>Welcome Back! Please Login</p>
+
+<div class="input-box">
+<input id="user" placeholder="Username">
+</div>
+
+<div class="input-box">
+<input id="pass" type="password" placeholder="Password">
+</div>
+
+<button onclick="login()">Login</button>
+
+<div class="footer">
+Demo Login<br>
+Username: admin<br>
+Password: 1234
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Admin Dashboard</title>
+<link rel="icon" href="favicon.png" type="image/png">
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f4f4f4;
+}
+
+.navbar{
+background:#222;
+padding:15px;
+display:flex;
+justify-content:center;
+gap:30px;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+.container{
+padding:40px;
+text-align:center;
+}
+
+input{
+padding:10px;
+margin:10px;
+width:200px;
+}
+
+button{
+padding:10px 20px;
+background:green;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+table{
+margin:auto;
+margin-top:30px;
+border-collapse:collapse;
+width:60%;
+background:white;
+}
+
+table,th,td{
+border:1px solid #ddd;
+}
+
+th,td{
+padding:12px;
+}
+
+.delete{
+background:red;
+}
+
+</style>
+
+<script>
+
+function addMenu(){
+
+let name=document.getElementById("name").value
+let price=document.getElementById("price").value
+
+if(name==""||price==""){
+alert("Enter food details")
+return
+}
+
+let table=document.getElementById("menuTable")
+
+let row=table.insertRow()
+
+row.insertCell(0).innerHTML=name
+row.insertCell(1).innerHTML=price
+row.insertCell(2).innerHTML="<button class='delete' onclick='deleteRow(this)'>Delete</button>"
+
+}
+
+function deleteRow(btn){
+
+btn.parentNode.parentNode.remove()
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="navbar">
+<a href="index.html">Home</a>
+<a href="menu.html">Menu</a>
+<a href="reserve.html">Reserve</a>
+<a href="contact.html">Contact</a>
+<a href="admin.html">Admin</a>
+</div>
+
+<div class="container">
+
+<h2>Admin Menu Management</h2>
+
+<input id="name" placeholder="Food Name">
+<input id="price" placeholder="Price">
+
+<button onclick="addMenu()">Add Item</button>
+
+<table id="menuTable">
+
+<tr>
+<th>Food</th>
+<th>Price</th>
+<th>Action</th>
+</tr>
+
+</table>
+
+</div>
+
+</body>
+</html>
